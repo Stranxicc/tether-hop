@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tether Hop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--ink:#f3eefc;--gold:#ffe27a;--mint:#7ff0d0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1740;overflow:hidden;font-family:Georgia,"Times New Roman",serif;color:var(--ink);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;padding:14px 18px;font-size:20px;pointer-events:none;text-shadow:0 2px 8px #0008}
+.hud b{font-size:30px;color:var(--gold);font-weight:700}
+#panel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#120e2dcc;transition:opacity .25s}
+#panel.hide{opacity:0;pointer-events:none}
+h1{font-size:clamp(44px,12vw,84px);margin:0;letter-spacing:.01em;font-style:italic}
+p{max-width:30ch;line-height:1.5;font-size:18px;margin:12px 0}
+button{margin-top:10px;font:inherit;font-size:22px;padding:12px 34px;border-radius:999px;border:2px solid var(--mint);background:transparent;color:var(--mint);cursor:pointer}
+button:hover,button:focus-visible{background:var(--mint);color:#1b1740;outline:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><span>Height <b id="h">0</b></span><span>Sparks <b id="s">0</b></span></div>
+<div id="panel">
+  <h1 id="title">Tether Hop</h1>
+  <p id="msg">You orbit an anchor. Tap, click or press Space to let go and fly straight. Catch the next anchor before it collapses, and stay ahead of the void.</p>
+  <button id="go">Play</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
